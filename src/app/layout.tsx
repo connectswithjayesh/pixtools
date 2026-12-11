@@ -10,6 +10,7 @@ import { SiteHeader } from "@/components/site/header";
 import { SiteFooter } from "@/components/site/footer";
 import { AdSlot } from "@/components/site/ad-slot";
 import { SITE } from "@/lib/site";
+import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}`}
           />
         )}
+        <Analytics />
       </body>
     </html>
   );
